@@ -1,6 +1,6 @@
 FROM node:24.22.1-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS build
-ARG FAKTORIO_VERSION=evolu-2026.12.24
-ARG FAKTORIO_COMMIT=b6294577da348c8e8f412f731a4e0cf060ebee28
+ARG FAKTORIO_VERSION=evolu-2026.12.24.1
+ARG FAKTORIO_COMMIT=60b0435d5823214ec4a091d8a7e8db28245afa62
 RUN apk add --no-cache git
 RUN git clone --depth 1 --branch "$FAKTORIO_VERSION" https://github.com/i-am-fatik/faktorio /src \
  && test "$(git -C /src rev-parse HEAD)" = "$FAKTORIO_COMMIT"
